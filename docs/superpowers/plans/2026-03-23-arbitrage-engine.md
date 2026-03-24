@@ -64,7 +64,7 @@ def test_arbitrage(my_predbat=None):
 
 Run tests with:
 ```bash
-cd /Users/ian/projects/batpred/apps/predbat
+cd <repo_root>/apps/predbat
 python3 unit_test.py --quick
 ```
 
@@ -128,7 +128,7 @@ Open `apps/predbat/config.py`. Find the `expert_mode` switch entry in `CONFIG_IT
 - [ ] **Step 3: Verify no syntax errors**
 
 ```bash
-cd /Users/ian/projects/batpred/apps/predbat
+cd <repo_root>/apps/predbat
 python3 -c "from config import CONFIG_ITEMS; print(len(CONFIG_ITEMS), 'items OK')"
 ```
 Expected: prints count followed by `items OK`
@@ -244,7 +244,7 @@ class ArbitrageEngine:
 - [ ] **Step 2: Verify import works**
 
 ```bash
-cd /Users/ian/projects/batpred/apps/predbat
+cd <repo_root>/apps/predbat
 python3 -c "from arbitrage import ArbitrageEngine; print('ArbitrageEngine import OK')"
 ```
 Expected: `ArbitrageEngine import OK`
@@ -459,7 +459,7 @@ Do **not** add a `failed |=` call — `unit_test.py` uses `TEST_REGISTRY` exclus
 - [ ] **Step 3: Run the test runner to verify test_arbitrage fails**
 
 ```bash
-cd /Users/ian/projects/batpred/apps/predbat
+cd <repo_root>/apps/predbat
 python3 unit_test.py --quick 2>&1 | grep -A2 "arbitrage\|RESULTS.*arbitrage"
 ```
 Expected: Tests run and fail with `EXCEPTION` (NotImplementedError from score_slots)
@@ -515,7 +515,7 @@ def score_slots(self) -> list[dict]:
 - [ ] **Step 5: Run tests to verify score_slots tests pass**
 
 ```bash
-cd /Users/ian/projects/batpred/apps/predbat
+cd <repo_root>/apps/predbat
 python3 unit_test.py --quick 2>&1 | grep -E "Running.*score|PASSED|FAILED|RESULTS"
 ```
 Expected: All 6 score_slots tests show `PASSED`
@@ -647,7 +647,7 @@ Update the `sub_tests` list in `test_arbitrage()` to include these new tests.
 - [ ] **Step 2: Run to verify the new tests fail (NotImplementedError)**
 
 ```bash
-cd /Users/ian/projects/batpred/apps/predbat
+cd <repo_root>/apps/predbat
 python3 unit_test.py --quick 2>&1 | grep -E "schedule|RESULTS"
 ```
 Expected: schedule tests show `EXCEPTION`
@@ -727,7 +727,7 @@ def schedule_to_target(self) -> list[dict]:
 - [ ] **Step 4: Run all tests**
 
 ```bash
-cd /Users/ian/projects/batpred/apps/predbat
+cd <repo_root>/apps/predbat
 python3 unit_test.py --quick 2>&1 | grep -E "PASSED|FAILED|RESULTS"
 ```
 Expected: All score_slots and schedule_to_target tests PASSED
@@ -847,7 +847,7 @@ Register all new tests in `test_arbitrage()`.
 - [ ] **Step 2: Run to verify failures**
 
 ```bash
-cd /Users/ian/projects/batpred/apps/predbat
+cd <repo_root>/apps/predbat
 python3 unit_test.py --quick 2>&1 | grep -E "error|metrics|RESULTS"
 ```
 
@@ -919,7 +919,7 @@ def opportunity_score(self) -> int:
 - [ ] **Step 4: Run all tests**
 
 ```bash
-cd /Users/ian/projects/batpred/apps/predbat
+cd <repo_root>/apps/predbat
 python3 unit_test.py --quick 2>&1 | grep -E "PASSED|FAILED|RESULTS"
 ```
 Expected: All tests PASS
@@ -1017,7 +1017,7 @@ Register these in `test_arbitrage()`.
 - [ ] **Step 2: Run to verify failures**
 
 ```bash
-cd /Users/ian/projects/batpred/apps/predbat
+cd <repo_root>/apps/predbat
 python3 unit_test.py --quick 2>&1 | grep -E "constraint|RESULTS"
 ```
 
@@ -1044,7 +1044,7 @@ def plan_constraints(self) -> list[dict]:
 - [ ] **Step 4: Run all tests**
 
 ```bash
-cd /Users/ian/projects/batpred/apps/predbat
+cd <repo_root>/apps/predbat
 python3 unit_test.py --quick 2>&1 | grep -E "PASSED|FAILED|RESULTS"
 ```
 Expected: All tests PASS
@@ -1069,7 +1069,7 @@ git commit -m "feat(arbitrage): implement plan_constraints() with tests"
 
 ```bash
 grep -n "binary_sensor.predbat_charging\|binary_sensor.predbat_exporting" \
-  /Users/ian/projects/batpred/apps/predbat/output.py | head -5
+  <repo_root>/apps/predbat/output.py | head -5
 ```
 
 Read the lines around the match to understand the exact method signature used.
@@ -1078,7 +1078,7 @@ Read the lines around the match to understand the exact method signature used.
 
 ```bash
 grep -n "predbat_status\|predbat_cost_today" \
-  /Users/ian/projects/batpred/apps/predbat/output.py | head -5
+  <repo_root>/apps/predbat/output.py | head -5
 ```
 
 Add the arbitrage entities in the same section.
@@ -1117,7 +1117,7 @@ if self.get_arg("arbitrage_enable", False):
 - [ ] **Step 4: Verify syntax**
 
 ```bash
-cd /Users/ian/projects/batpred/apps/predbat
+cd <repo_root>/apps/predbat
 python3 -c "import output; print('output.py OK')"
 ```
 
@@ -1146,7 +1146,7 @@ git commit -m "feat(arbitrage): publish arbitrage HA entities in output.py"
 
 ```bash
 grep -n "self\.soc_percent\|self\.soc_max\|self\.charge_rate_now\|self\.discharge_rate_now\|self\.battery_loss\b\|self\.manual_all_times\|self\.pv_forecast_minute\|self\.load_minutes_step" \
-  /Users/ian/projects/batpred/apps/predbat/plan.py | head -20
+  <repo_root>/apps/predbat/plan.py | head -20
 ```
 
 Note the exact names. If any differ from what's shown below, use the correct names.
@@ -1154,7 +1154,7 @@ Note the exact names. If any differ from what's shown below, use the correct nam
 - [ ] **Step 2: Understand manual_all_times usage**
 
 ```bash
-grep -n "manual_all_times" /Users/ian/projects/batpred/apps/predbat/plan.py | head -10
+grep -n "manual_all_times" <repo_root>/apps/predbat/plan.py | head -10
 ```
 
 Confirm how entries are added to `manual_all_times` (dict or set). Check `test_manual_times.py` if unclear.
@@ -1163,7 +1163,7 @@ Confirm how entries are added to `manual_all_times` (dict or set). Check `test_m
 
 ```bash
 grep -n "^    def optimise\|^    def calculate\|^    def run_" \
-  /Users/ian/projects/batpred/apps/predbat/plan.py | head -10
+  <repo_root>/apps/predbat/plan.py | head -10
 ```
 
 Find the function that starts the main plan calculation. Add the arbitrage injection near its beginning, before the main optimisation loop.
@@ -1231,7 +1231,7 @@ else:
 - [ ] **Step 6: Run the full test suite**
 
 ```bash
-cd /Users/ian/projects/batpred/apps/predbat
+cd <repo_root>/apps/predbat
 python3 unit_test.py --quick 2>&1 | tail -20
 ```
 Expected: All pre-existing tests and all arbitrage tests PASS. Zero new failures.
@@ -1254,8 +1254,8 @@ git commit -m "feat(arbitrage): wire ArbitrageEngine into plan.py optimisation l
 
 ```bash
 grep -n "db_manager\|set_state_db\|get_history_db\|carbon_history\|soc_kwh_history" \
-  /Users/ian/projects/batpred/apps/predbat/plan.py \
-  /Users/ian/projects/batpred/apps/predbat/output.py | head -20
+  <repo_root>/apps/predbat/plan.py \
+  <repo_root>/apps/predbat/output.py | head -20
 ```
 
 Understand how Predbat stores rolling daily totals. Follow the exact pattern used for similar metrics (e.g. `carbon_history`).
@@ -1267,7 +1267,7 @@ After computing `self.arbitrage_projected_gain`, persist today's gain and sum th
 - [ ] **Step 3: Run full test suite**
 
 ```bash
-cd /Users/ian/projects/batpred/apps/predbat
+cd <repo_root>/apps/predbat
 python3 unit_test.py --quick 2>&1 | tail -10
 ```
 Expected: All PASS
