@@ -77,7 +77,8 @@ class ArbitrageEngine:
                 if export_minute not in self.rate_export:
                     continue
 
-                discharge_kwh = charge_kwh * self.battery_efficiency
+                # Cap discharge by both efficiency and the physical discharge rate limit
+                discharge_kwh = min(charge_kwh * self.battery_efficiency, self.discharge_rate_kw * slot_hours)
                 export_revenue_gbp = (self.rate_export[export_minute] / 100.0) * discharge_kwh
                 raw_profit_gbp = export_revenue_gbp - import_cost_gbp
 
@@ -145,14 +146,10 @@ class ArbitrageEngine:
             export_revenue = (self.rate_export[export_min] / 100.0) * discharge_kwh
             net_profit = export_revenue - import_cost
 
-            soc_after_charge = min(
-                100.0,
-                ((soc_kwh + charge_kwh) / self.battery_capacity_kwh) * 100.0,
-            )
-            soc_after_discharge = max(
-                0.0,
-                soc_after_charge - (discharge_kwh / self.battery_capacity_kwh) * 100.0,
-            )
+            soc_kwh_after_charge = min(self.battery_capacity_kwh, soc_kwh + charge_kwh)
+            soc_after_charge = (soc_kwh_after_charge / self.battery_capacity_kwh) * 100.0
+            soc_kwh_after_discharge = max(0.0, soc_kwh_after_charge - discharge_kwh)
+            soc_after_discharge = (soc_kwh_after_discharge / self.battery_capacity_kwh) * 100.0
 
             schedule.append({
                 "start": charge_min,
@@ -173,6 +170,8 @@ class ArbitrageEngine:
             committed_minutes |= export_range
             accumulated_profit += net_profit
             available_charge_kwh -= charge_kwh
+            # Update running SoC so subsequent pairs reflect this commitment
+            soc_kwh = soc_kwh_after_discharge
 
         schedule.sort(key=lambda x: x["start"])
         return schedule
@@ -196,7 +195,7 @@ class ArbitrageEngine:
                     continue
                 if export_minute not in self.rate_export:
                     continue
-                discharge_kwh = charge_kwh * self.battery_efficiency
+                discharge_kwh = min(charge_kwh * self.battery_efficiency, self.discharge_rate_kw * slot_hours)
                 export_revenue = (self.rate_export[export_minute] / 100.0) * discharge_kwh
                 raw_profit = export_revenue - import_cost
                 if raw_profit > 0:

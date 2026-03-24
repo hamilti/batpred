@@ -1027,10 +1027,23 @@ class Plan:
                     }
                     if c["constraint_type"] == "charge":
                         self.charge_window_best.append(window)
-                        self.charge_limit_best.append(c["max"])
+                        self.charge_limit_best.append(c["max"] * self.soc_max / 100.0)
                     else:
                         self.export_window_best.append(window)
                         self.export_limits_best.append(c["max"])
+
+                # Ensure charge and export windows (and their limits) remain ordered by start time
+                if self.charge_window_best and self.charge_limit_best:
+                    _charge_pairs = list(zip(self.charge_window_best, self.charge_limit_best))
+                    _charge_pairs.sort(key=lambda x: x[0].get("start", 0))
+                    self.charge_window_best = [w for (w, _) in _charge_pairs]
+                    self.charge_limit_best = [l for (_, l) in _charge_pairs]
+
+                if self.export_window_best and self.export_limits_best:
+                    _export_pairs = list(zip(self.export_window_best, self.export_limits_best))
+                    _export_pairs.sort(key=lambda x: x[0].get("start", 0))
+                    self.export_window_best = [w for (w, _) in _export_pairs]
+                    self.export_limits_best = [l for (_, l) in _export_pairs]
 
                 self.log(
                     "Arbitrage: projected gain £{:.2f}, score {}, {} constraints injected".format(
@@ -1043,7 +1056,7 @@ class Plan:
                 _weekly_gain = self.arbitrage_projected_gain
                 try:
                     _gain_history = self.get_history_wrapper(
-                        entity_id=self.prefix + ".arbitrage_projected_gain",
+                        entity_id="sensor." + self.prefix + "_arbitrage_projected_gain",
                         days=7,
                         required=False,
                     )
